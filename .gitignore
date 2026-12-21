@@ -13,3 +13,7 @@ Thumbs.db
 # Fusion 360 backups
 *.bak
 *.tmp
+
+# Static site staging
+_site/
+.tmp_site/

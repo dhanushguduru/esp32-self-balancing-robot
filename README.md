@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://dhanushguduru.github.io/esp32-self-balancing-robot/"><img src="https://img.shields.io/badge/%E2%96%B6%20Launch%20Live%20Simulation-MuJoCo%20in%20Browser-brightgreen?style=for-the-badge" alt="Launch Live MuJoCo Simulation in Browser"/></a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"/></a>
   <img src="https://img.shields.io/badge/CAD-Autodesk%20Fusion%20360-orange.svg" alt="Fusion 360"/>
   <img src="https://img.shields.io/badge/Physics-MuJoCo%204.2-blueviolet.svg" alt="MuJoCo 4.2"/>
@@ -100,15 +104,21 @@ esp32-self-balancing-robot/
 │   ├── step/                                # STEP engineering exchange files
 │   ├── stl/                                 # Binary STL meshes
 │   └── 3mf/                                 # Slicer-ready 3MF files for the 4 printable parts
-└── simulation/
-    ├── README.md                            # Physics & LQR controller documentation
-    ├── requirements.txt
-    ├── meshes/                              # Robot visual meshes (.stl)
-    ├── robot.xml                            # MuJoCo MJCF robot definition
-    ├── scene.xml                            # MuJoCo world, lighting, cameras & keyframe
-    ├── controller.py                        # Continuous-time LQR + yaw PD controller
-    ├── run_sim.py                           # Interactive 3D viewer & headless demo renderer
-    └── test_balance.py                      # Automated stability & impulse-recovery test
+├── simulation/
+│   ├── README.md                            # Physics & LQR controller documentation
+│   ├── requirements.txt
+│   ├── meshes/                              # Robot visual meshes (.stl)
+│   ├── robot.xml                            # MuJoCo MJCF robot definition
+│   ├── scene.xml                            # MuJoCo world, lighting, cameras & keyframe
+│   ├── controller.py                        # Continuous-time LQR + yaw PD controller
+│   ├── run_sim.py                           # Interactive 3D viewer & headless demo renderer
+│   └── test_balance.py                      # Automated stability & impulse-recovery test
+├── web/                                     # Browser MuJoCo WASM + Three.js interactive simulator
+│   ├── index.html
+│   └── app.js
+└── .github/workflows/                       # GitHub Actions CI & GitHub Pages browser deploy
+    ├── ci-simulation.yml
+    └── deploy-pages.yml
 ```
 
 ---
