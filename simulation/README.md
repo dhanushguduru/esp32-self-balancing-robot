@@ -1,6 +1,6 @@
-# MuJoCo Self-Balancing Robot Simulation
+# MuJoCo ESP32 Self-Balancing Robot Simulation
 
-Physics-accurate 3D simulation of the **Bala-CR** two-wheeled self-balancing robot built in **MuJoCo 4.x** using exported CAD visual meshes (`simulation/meshes/`) and a continuous-time **LQR** state-space balance controller.
+Physics-accurate 3D simulation of the **ESP32 Self-Balancing Robot** built in **MuJoCo 4.x** using exported CAD visual meshes (`simulation/meshes/`) and a continuous-time **LQR** state-space balance controller.
 
 ## Architecture
 
