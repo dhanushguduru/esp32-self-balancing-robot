@@ -1,0 +1,104 @@
+<mujoco model="balancer_robot">
+  <compiler angle="degree" coordinate="local" inertiafromgeom="false" meshdir="meshes"/>
+
+  <option integrator="implicitfast" timestep="0.002" gravity="0 0 -9.81" cone="elliptic" impratio="10"/>
+
+  <default>
+    <joint damping="0.0008" armature="0.001"/>
+    <geom condim="4" friction="1.2 0.01 0.001" solref="0.01 1" solimp="0.9 0.95 0.001"/>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="0"/>
+    </default>
+    <default class="collision">
+      <geom contype="1" conaffinity="1" group="3" rgba="0.8 0.2 0.2 0.3"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="floor1_mesh" file="floor1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="floor2_mesh" file="floor2.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="floor3_mesh" file="floor3.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bts_mesh" file="bts1.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="controller_mesh" file="controller.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="lm2596_mesh" file="lm2596.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="battery_mesh" file="battery_3s.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="bracket_mesh" file="mwa1_bracket.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="motor_mesh" file="mwa1_motor.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="coupling_mesh" file="mwa1_coupling.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="wheel_mesh" file="mwa1_wheel.stl" scale="0.001 0.001 0.001"/>
+
+    <material name="pla_grey" rgba="0.70 0.72 0.75 1" roughness="0.55" specular="0.2"/>
+    <material name="pcb_blue" rgba="0.10 0.42 0.78 1" roughness="0.4" specular="0.3"/>
+    <material name="pcb_green" rgba="0.12 0.46 0.24 1" roughness="0.45" specular="0.25"/>
+    <material name="battery_green" rgba="0.15 0.63 0.32 1" roughness="0.35" specular="0.4"/>
+    <material name="motor_metal" rgba="0.45 0.47 0.50 1" metallic="0.7" roughness="0.35"/>
+    <material name="bracket_dark" rgba="0.16 0.17 0.19 1" metallic="0.4" roughness="0.5"/>
+    <material name="wheel_tire" rgba="0.12 0.13 0.15 1" roughness="0.85" specular="0.1"/>
+    <material name="brass_hex" rgba="0.78 0.62 0.26 1" metallic="0.8" roughness="0.3"/>
+  </asset>
+
+  <worldbody>
+    <body name="chassis" pos="0 0 0">
+      <freejoint name="root_free"/>
+      <inertial pos="0 0 0.130" mass="0.680" diaginertia="0.0032 0.0028 0.0008"/>
+
+      <!-- IMU site located on Floor 2 Controller_IMU_PCB_50x70 -->
+      <site name="imu_site" pos="0 -0.010 0.141" size="0.005" rgba="1 0 0 0.5"/>
+
+      <!-- Structural PLA Floors (Z shifted -0.00111m so wheels rest at Z=0) -->
+      <geom name="floor1_vis" class="visual" mesh="floor1_mesh" pos="0 0 0.06593" material="pla_grey"/>
+      <geom name="floor2_vis" class="visual" mesh="floor2_mesh" pos="0 0 0.12693" material="pla_grey"/>
+      <geom name="floor3_vis" class="visual" mesh="floor3_mesh" pos="0 0 0.18293" material="pla_grey"/>
+
+      <!-- Electronics Visual Meshes -->
+      <geom name="bts1_vis" class="visual" mesh="bts_mesh" pos="-0.00130 -0.03000 0.09593" quat="0.707107 0 0 0.707107" material="pcb_blue"/>
+      <geom name="bts2_vis" class="visual" mesh="bts_mesh" pos="-0.00130  0.03000 0.09593" quat="0.707107 0 0 0.707107" material="pcb_blue"/>
+      <geom name="ctrl_vis" class="visual" mesh="controller_mesh" pos="0 -0.01000 0.14054" quat="0.707107 0 0 0.707107" material="pcb_green"/>
+      <geom name="reg_vis" class="visual" mesh="lm2596_mesh" pos="0 -0.04863 0.20241" quat="0.935420 -0.353537 0 0" material="pcb_blue"/>
+      <geom name="bat_vis" class="visual" mesh="battery_mesh" pos="0 0 0.18893" material="battery_green"/>
+
+      <!-- Motors and Mounting Brackets Visual Meshes -->
+      <geom name="bracket_l_vis" class="visual" mesh="bracket_mesh" pos=" 0.02696  0.01000 0.06593" quat="0.707107 -0.707107 0 0" material="bracket_dark"/>
+      <geom name="bracket_r_vis" class="visual" mesh="bracket_mesh" pos="-0.02696 -0.01000 0.06593" quat="0 0 0.707107 -0.707107" material="bracket_dark"/>
+      <geom name="motor_l_vis" class="visual" mesh="motor_mesh" pos=" 0.00001  0.05619 0.03908" quat="0 1 0 0" material="motor_metal"/>
+      <geom name="motor_r_vis" class="visual" mesh="motor_mesh" pos="-0.00001 -0.05619 0.03908" quat="0 0 1 0" material="motor_metal"/>
+
+      <!-- Primitive Chassis Collision Boxes (for realistic crash/tipping contact) -->
+      <geom name="chassis_col_stack" class="collision" type="box" pos="0 0 0.147" size="0.030 0.064 0.082"/>
+      <geom name="chassis_col_motors" class="collision" type="box" pos="0 0 0.042" size="0.020 0.056 0.020"/>
+
+      <!-- Left Wheel (+Y side) -->
+      <body name="left_wheel" pos="0 0.08906 0.03250">
+        <joint name="left_wheel_joint" type="hinge" axis="0 1 0"/>
+        <inertial pos="0 0 0" mass="0.045" diaginertia="0.000028 0.000048 0.000028"/>
+        <geom name="left_wheel_col" class="collision" type="cylinder" size="0.03250 0.01450" euler="90 0 0"/>
+        <geom name="left_wheel_vis" class="visual" mesh="wheel_mesh" pos="-0.02329 -0.03856 0.05019" quat="0.706204 -0.706204 -0.035713 -0.035713" material="wheel_tire"/>
+        <geom name="left_coupling_vis" class="visual" mesh="coupling_mesh" pos="0.00001 -0.01526 -0.00042" quat="0.5 -0.5 -0.5 0.5" material="brass_hex"/>
+      </body>
+
+      <!-- Right Wheel (-Y side) -->
+      <body name="right_wheel" pos="0 -0.08906 0.03250">
+        <joint name="right_wheel_joint" type="hinge" axis="0 1 0"/>
+        <inertial pos="0 0 0" mass="0.045" diaginertia="0.000028 0.000048 0.000028"/>
+        <geom name="right_wheel_col" class="collision" type="cylinder" size="0.03250 0.01450" euler="90 0 0"/>
+        <geom name="right_wheel_vis" class="visual" mesh="wheel_mesh" pos="0.02329 0.03856 0.05019" quat="-0.035713 -0.035713 0.706204 -0.706204" material="wheel_tire"/>
+        <geom name="right_coupling_vis" class="visual" mesh="coupling_mesh" pos="-0.00001 0.01526 -0.00042" quat="0.5 -0.5 0.5 -0.5" material="brass_hex"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="left_motor" joint="left_wheel_joint" gear="1" ctrllimited="true" ctrlrange="-0.60 0.60"/>
+    <motor name="right_motor" joint="right_wheel_joint" gear="1" ctrllimited="true" ctrlrange="-0.60 0.60"/>
+  </actuator>
+
+  <sensor>
+    <framequat name="imu_quat" objtype="site" objname="imu_site"/>
+    <gyro name="imu_gyro" site="imu_site"/>
+    <accelerometer name="imu_acc" site="imu_site"/>
+    <jointpos name="left_wheel_pos" joint="left_wheel_joint"/>
+    <jointpos name="right_wheel_pos" joint="right_wheel_joint"/>
+    <jointvel name="left_wheel_vel" joint="left_wheel_joint"/>
+    <jointvel name="right_wheel_vel" joint="right_wheel_joint"/>
+  </sensor>
+</mujoco>

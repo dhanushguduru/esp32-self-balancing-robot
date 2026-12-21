@@ -1,0 +1,34 @@
+<mujoco model="balancer_scene">
+  <include file="robot.xml"/>
+
+  <statistic center="0 0 0.12" extent="0.35"/>
+
+  <visual>
+    <global offwidth="1280" offheight="720"/>
+    <headlight diffuse="0.65 0.65 0.65" ambient="0.30 0.30 0.30" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.18 0.22 1"/>
+    <map znear="0.005" zfar="50"/>
+  </visual>
+
+  <asset>
+    <texture name="skybox_tex" type="skybox" builtin="gradient" rgb1="0.14 0.17 0.22" rgb2="0.05 0.06 0.08" width="512" height="512"/>
+    <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.22 0.24 0.28" rgb2="0.18 0.20 0.24" width="512" height="512" mark="edge" markrgb="0.35 0.38 0.44"/>
+    <material name="floor_mat" texture="grid_tex" texrepeat="6 6" texuniform="true" reflectance="0.15"/>
+  </asset>
+
+  <worldbody>
+    <light name="key_light" pos="0.6 -0.8 1.2" dir="-0.4 0.6 -0.8" directional="true" diffuse="0.85 0.85 0.82" castshadow="true"/>
+    <light name="fill_light" pos="-0.6 0.6 0.8" dir="0.5 -0.5 -0.6" directional="true" diffuse="0.35 0.38 0.42" castshadow="false"/>
+
+    <geom name="ground" type="plane" size="5 5 0.05" material="floor_mat" condim="4" friction="1.2 0.01 0.001"/>
+
+    <!-- Tracking & Fixed Cameras for Rendering -->
+    <camera name="hero_track" mode="trackcom" pos="0.34 -0.32 0.24" xyaxes="0.68 0.73 0 -0.22 0.20 0.95" fovy="42"/>
+    <camera name="side_track" mode="trackcom" pos="0.02 -0.45 0.15" xyaxes="1 0 0 0 0.12 0.99" fovy="38"/>
+    <camera name="hero_fixed" pos="0.30 -0.28 0.22" xyaxes="0.68 0.73 0 -0.22 0.20 0.95" fovy="42"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="upright" qpos="0 0 0 1 0 0 0 0 0" qvel="0 0 0 0 0 0 0 0"/>
+  </keyframe>
+</mujoco>
