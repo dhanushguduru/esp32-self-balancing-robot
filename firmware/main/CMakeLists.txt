@@ -6,7 +6,7 @@ idf_component_register(
         "quad_encoder.cpp"
         "balance_controller.cpp"
     INCLUDE_DIRS "."
-    REQUIRES driver esp_timer freertos log
+    REQUIRES esp_driver_gpio esp_driver_i2c esp_driver_ledc esp_driver_pcnt esp_timer freertos log
 )
 
 target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_20)

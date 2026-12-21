@@ -17,3 +17,6 @@ Thumbs.db
 # Static site staging
 _site/
 .tmp_site/
+
+# build artifacts
+firmware/build/
