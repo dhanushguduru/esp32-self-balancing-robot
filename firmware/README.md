@@ -4,6 +4,20 @@ Embedded firmware for the **ESP32 Self-Balancing Robot** written in **C++20** on
 
 ---
 
+## Live Simulation
+
+<iframe
+  src="https://velxio.dev/embed/922ad2ed-e7dd-4067-901d-7539e79b8c3e"
+  title="balancer2 - live simulation on Velxio"
+  style="width:100%;max-width:960px;aspect-ratio:4/3;border:0;border-radius:8px"
+  loading="lazy"
+  allowfullscreen
+></iframe>
+
+[Open the live simulation on Velxio](https://velxio.dev/embed/922ad2ed-e7dd-4067-901d-7539e79b8c3e).
+
+---
+
 ## Hardware Wiring Diagram
 
 <p align="center">
