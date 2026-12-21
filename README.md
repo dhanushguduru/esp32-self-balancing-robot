@@ -129,6 +129,12 @@ python simulation/run_sim.py --mode demo
 
 ---
 
+## Credits & Acknowledgments
+
+- Mechanical architecture, 3-tier chassis concept, and original robot design inspired by **[Self-Balancing Robot on an ESP32: Three Control Loops — Build Mode](https://build-mode-ak.com/esp32-self-balancing-robot/)**.
+
+---
+
 ## License
 
 This project is released under the [MIT License](LICENSE).
