@@ -116,6 +116,17 @@ esp32-self-balancing-robot/
 ├── web/                                     # Browser MuJoCo WASM + Three.js interactive simulator
 │   ├── index.html
 │   └── app.js
+├── firmware/                                # ESP-IDF v5 C++20 3-loop balance firmware
+│   ├── CMakeLists.txt
+│   ├── sdkconfig.defaults
+│   ├── README.md
+│   └── main/
+│       ├── pin_config.hpp
+│       ├── mpu6050.{hpp,cpp}
+│       ├── bts7960_motor.{hpp,cpp}
+│       ├── quad_encoder.{hpp,cpp}
+│       ├── balance_controller.{hpp,cpp}
+│       └── main.cpp
 └── .github/workflows/                       # GitHub Actions CI & GitHub Pages browser deploy
     ├── ci-simulation.yml
     └── deploy-pages.yml
@@ -143,6 +154,16 @@ python simulation/run_sim.py --mode viewer
 # Run headless demo & regenerate GIF + telemetry plot
 python simulation/run_sim.py --mode demo
 ```
+
+---
+
+## Hardware Wiring & ESP-IDF C++ Firmware
+
+<p align="center">
+  <img src="assets/wiring_diagram.png" alt="ESP32 Self-Balancing Robot Wiring Diagram" width="95%"/>
+</p>
+
+See [`firmware/README.md`](firmware/README.md) for the complete GPIO pinout, **3-control-loop (`500 Hz / 100 Hz / 50 Hz`) C++20 ESP-IDF v5** implementation, and `idf.py` build instructions.
 
 ---
 
